@@ -49,16 +49,18 @@ const BasePage = function (customAudio = null) {
   };
 
   this.signin = async function () {
-    let name = process.env.USERNAME || "";
+    let name = "ajayrajnegi111@gmail.com" || "";
     let password = process.env.PASSWORD || "";
-    let input = await this.findById("session_key");
+    let input = await this.findById("username");
+    console.log("✅ Found email input field:", input);
     await input.sendKeys(name);
-    let input2 = await this.findById("session_password");
+    let input2 = await this.findById("password");
+    console.log("✅ Found password input field:", input2);
     await input2.sendKeys(password);
     let button = await this.findByClassName(
-      "sign-in-form__submit-btn--full-width"
+      "btn__primary--large from__button--floating"
     );
-    console.log(button);
+    console.log("✅ Found sign-in button:", button);
     await button.click();
   };
 
